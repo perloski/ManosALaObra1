@@ -1,48 +1,45 @@
 import './App.css'
-import tacho from './assets/tacho.png';
 import { useState } from 'react';
+import FormularioTarea from './components/molecules/FormularioTarea';
+import ListaTareas from './components/organisms/ListaTareas';
 
 function App() {
+  const [tareas, setTareas] = useState([
+    { id: 1, texto: "Tarea 1", completada: false },
+    { id: 2, texto: "Tarea 2", completada: false },
+    { id: 3, texto: "Tarea 3", completada: false }
+  ]);
 
-  const [checked, setChecked] = useState([false, false, false]);
-
-  const handleCheck = idx => {
-    setChecked(prev => prev.map((v, i) => i === idx ? !v : v));
+  const agregarTarea = (texto) => {
+    const nuevaTarea = {
+      id: Date.now(),
+      texto,
+      completada: false
+    };
+    setTareas([...tareas, nuevaTarea]);
   };
 
-  const tareas = ["Tarea 1", "Tarea 2", "Tarea 3"];
+  const toggleTarea = (id) => {
+    setTareas(tareas.map(t =>
+      t.id === id ? { ...t, completada: !t.completada } : t
+    ));
+  };
+
+  const eliminarTarea = (id) => {
+    const nuevasTareas = tareas.filter(t => t.id !== id);
+    setTareas(nuevasTareas);
+  };
 
   return (
     <div className="centrado-pagina">
       <h1>Lista de Tareas de Perla</h1>
       <div>
-        <h2 style={{ textAlign: 'center' }}>Mis tareas</h2>
-        <form className="formulario-tarea">
-          <input type="text" placeholder="Nueva tarea" />
-          <button>ADD</button>
-        </form>
-        {tareas.map((tarea, idx) => (
-          <div className="recuadro" key={tarea}>
-            <input
-              type="checkbox"
-              className="checkbox-tarea"
-              checked={checked[idx]}
-              onChange={() => handleCheck(idx)}
-            />
-            <span
-              style={{
-                flex: 1,
-                marginLeft: '8px',
-                textDecoration: checked[idx] ? 'line-through' : 'none',
-                color: checked[idx] ? '#888' : 'inherit',
-                transition: 'color 0.2s'
-              }}
-            >
-              {tarea}
-            </span>
-            <img src={tacho} alt="Eliminar" className="icono-tacho" />
-          </div>
-        ))}
+        <FormularioTarea onAdd={agregarTarea} />
+        <ListaTareas
+          tareas={tareas}
+          onToggle={toggleTarea}
+          onDelete={eliminarTarea}
+        />
       </div>
     </div>
   );
