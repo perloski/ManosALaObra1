@@ -1,4 +1,4 @@
-import './App.css'
+import './styles/main.scss'
 import { useState } from 'react';
 import FormularioTarea from './components/molecules/FormularioTarea';
 import ListaTareas from './components/organisms/ListaTareas';
